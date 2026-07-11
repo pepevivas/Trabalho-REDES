@@ -1,0 +1,5 @@
+node_modules/
+*.docx
+*.pdf
+Planilha_Infra_Rede*
+Planilha_Quant_Redes*

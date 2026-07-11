@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Quantificação - Infraestrutura de Rede</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- SheetJS for Excel Export (jsDelivr CDN - reliable) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Quantificador de Infraestrutura</h1>
+      <p>Cabeamento Estruturado — Malha Horizontal & Backbone Óptico</p>
+    </header>
+
+    <main class="app-content" id="app-content">
+      <!-- Painel de Inputs -->
+      <section class="panel input-panel glass-panel">
+        <form id="calc-form" novalidate>
+          
+          <!-- ═══════════ MALHA HORIZONTAL ═══════════ -->
+          <div class="form-section">
+            <h2 class="section-title">Malha Horizontal</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="mh-pavimentos">Número de Pavimentos <span class="req">*</span></label>
+                <input type="number" id="mh-pavimentos" min="1" max="50" placeholder="Ex: 2">
+              </div>
+              <div class="form-group">
+                <label for="mh-medida">Medida Básica da Distância (m) <span class="req">*</span></label>
+                <input type="number" id="mh-medida" min="0.1" step="0.1" placeholder="Ex: 25">
+              </div>
+              <div class="form-group">
+                <label for="mh-categoria">Categoria do Cabo <span class="req">*</span></label>
+                <select id="mh-categoria">
+                  <option value="Cat5">Cat5</option>
+                  <option value="Cat5e">Cat5e</option>
+                  <option value="Cat6" selected>Cat6</option>
+                  <option value="Cat6A">Cat6A</option>
+                  <option value="Cat7">Cat7</option>
+                  <option value="Cat7A">Cat7A</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Pavimentos dinâmicos -->
+            <div id="pavimentos-container" class="dynamic-container">
+              <p class="hint" id="hint-pavimentos">↑ Preencha o número de pavimentos acima para configurar os pontos de rede.</p>
+            </div>
+          </div>
+
+          <!-- ═══════════ BACKBONE ÓPTICO ═══════════ -->
+          <div class="form-section">
+            <h2 class="section-title">Backbone Óptico</h2>
+            <div class="checkbox-row">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="bb-primario">
+                <span class="cb-visual"></span>
+                Existe Backbone Primário
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="bb-secundario">
+                <span class="cb-visual"></span>
+                Existe Backbone Secundário
+              </label>
+            </div>
+
+            <div id="bb-fields" class="bb-fields-wrapper disabled-state">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bb-pares">Pares de Fibra Disponíveis <span class="req">*</span></label>
+                  <input type="number" id="bb-pares" min="1" disabled placeholder="Ex: 6">
+                </div>
+                <div class="form-group">
+                  <label for="bb-medida">Medida Básica do Lance (m) <span class="req">*</span></label>
+                  <input type="number" id="bb-medida" min="0.1" step="0.1" disabled placeholder="Ex: 60">
+                </div>
+                <div class="form-group">
+                  <label for="bb-qtd">Backbones por Andar <span class="req">*</span></label>
+                  <input type="number" id="bb-qtd" min="1" disabled placeholder="Ex: 1">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bb-spec">Especificação Fibra <span class="req">*</span></label>
+                  <select id="bb-spec" disabled>
+                    <option value="MM">MM (Multimodo)</option>
+                    <option value="SM">SM (Monomodo)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bb-caract">Característica Fibra <span class="req">*</span></label>
+                  <input type="text" id="bb-caract" disabled placeholder="Ex: 50/125">
+                </div>
+                <div class="form-group">
+                  <label for="bb-velocidade">Velocidade Desejada <span class="req">*</span></label>
+                  <select id="bb-velocidade" disabled>
+                    <option value="1">1 Gbps</option>
+                    <option value="10">10 Gbps</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões -->
+          <div class="actions">
+            <button type="button" id="btn-clear" class="btn btn-secondary">Limpar</button>
+            <button type="button" id="btn-export" class="btn btn-primary" disabled>Calcular e Exportar XLS</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Painel de Resultados -->
+      <section class="panel result-panel glass-panel" id="result-panel" style="display:none;">
+        <div class="result-header">
+          <h2>Planilha Resultado</h2>
+          <button type="button" id="btn-print" class="btn btn-outline">Imprimir / PDF</button>
+        </div>
+
+        <div id="result-content" class="result-content">
+          <!-- Rendered via JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
